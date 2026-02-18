@@ -36,7 +36,7 @@ const Header = () => {
         <span className="flex items-center border border-tertiary justify-center rounded-lg p-2 shrink-0">
           <FavoriteBorderIcon sx={{ color: "black", fontSize: 22 }} />
         </span>
-        <Button/> 
+        <Button text="Add a book"/> 
       </div>
     </header>
   );
