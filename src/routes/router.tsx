@@ -5,6 +5,7 @@ import BookDetail from "../pages/BookDetail";
 
 const Routes = {
   HOME: "/",
+  CREATE_BOOK: '/create-book'
 };
 
 const router = createBrowserRouter([
