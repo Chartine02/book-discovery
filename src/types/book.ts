@@ -29,3 +29,12 @@ export interface BookFormProps {
   submitLabel?: string;
   isSubmitting?: boolean;
 }
+
+export interface BooksFilters {
+  genre?: string;
+  timeFilter?: string;
+  search?: string;
+  sort?: string;
+  order?: string;
+  minRating?: number;
+}
