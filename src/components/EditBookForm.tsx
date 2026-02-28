@@ -1,5 +1,5 @@
 import type { Book, BookFormValues } from "../types/book";
-import BookForm from "./BookForm";
+import Form from "./Form";
 
 interface EditBookFormProps {
   book: Book;
@@ -20,7 +20,7 @@ const EditBookForm = ({ book, onSubmit, isSubmitting }: EditBookFormProps) => {
   };
 
   return (
-    <BookForm
+    <Form
       defaultValues={defaultValues}
       onSubmit={onSubmit}
       submitLabel="Save Changes"
