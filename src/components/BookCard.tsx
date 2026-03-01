@@ -3,6 +3,7 @@ import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
 import StarIcon from "@mui/icons-material/Star";
 import { resolveCoverUrl } from "../utils/bookCover";
 import type { Book } from "../types/book";
+import { Routes } from "../routes/router";
 
 interface BookCardProps {
   book: Book;
@@ -35,7 +36,7 @@ const BookCard = ({ book }: BookCardProps) => (
       <p className="text-xs sm:text-sm text-tertiary truncate">
         By {book.author}
       </p>
-      <Link to={`/${book.id}`}>
+      <Link to={Routes.BOOK_DETAIL.replace(":id", book.id)}>
         <h2 className="font-bold text-blue text-sm sm:text-base truncate mt-1 hover:underline">
           {book.title}
         </h2>

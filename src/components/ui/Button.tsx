@@ -1,17 +1,23 @@
 import { Button as MuiButton } from "@mui/material";
 
+const STYLES = {
+  default: { bg: "#000000", hover: "#1a1a1a" },
+  danger:  { bg: "#dc2626", hover: "#b91c1c" },
+};
+
 interface ButtonProps {
   text: string;
   onClick?: () => void;
   type?: "button" | "submit" | "reset";
+  variant?: keyof typeof STYLES;
 }
 
-const Button = ({ text, onClick, type = "button" }: ButtonProps) => (
+const Button = ({ text, onClick, type = "button", variant = "default" }: ButtonProps) => (
   <MuiButton
     type={type}
     variant="contained"
     sx={{
-      backgroundColor: "#000000",
+      backgroundColor: STYLES[variant].bg,
       color: "#FFFFFF",
       borderRadius: "8px",
       px: 3,
@@ -19,7 +25,7 @@ const Button = ({ text, onClick, type = "button" }: ButtonProps) => (
       textTransform: "none",
       boxShadow: "none",
       "&:hover": {
-        backgroundColor: "#1a1a1a",
+        backgroundColor: STYLES[variant].hover,
         boxShadow: "none",
       },
     }}

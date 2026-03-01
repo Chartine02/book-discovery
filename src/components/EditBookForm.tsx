@@ -1,13 +1,19 @@
-import type { Book, BookFormValues } from "../types/book";
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { updateBook } from "../api/booksApi";
+import { Routes } from "../routes/router";
 import Form from "./Form";
+import type { Book, BookFormValues } from "../types/book";
 
 interface EditBookFormProps {
   book: Book;
-  onSubmit: (data: BookFormValues) => void;
-  isSubmitting?: boolean;
 }
 
-const EditBookForm = ({ book, onSubmit, isSubmitting }: EditBookFormProps) => {
+const EditBookForm = ({ book }: EditBookFormProps) => {
+  const navigate = useNavigate();
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
   const defaultValues: BookFormValues = {
     title: book.title,
     author: book.author,
@@ -19,13 +25,29 @@ const EditBookForm = ({ book, onSubmit, isSubmitting }: EditBookFormProps) => {
     description: book.description,
   };
 
+  const handleSubmit = async (data: BookFormValues) => {
+    setIsSubmitting(true);
+    setError(null);
+    try {
+      await updateBook(book.id, data);
+      navigate(Routes.BOOK_DETAIL.replace(":id", book.id));
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Failed to update book");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   return (
-    <Form
-      defaultValues={defaultValues}
-      onSubmit={onSubmit}
-      submitLabel="Save Changes"
-      isSubmitting={isSubmitting}
-    />
+    <>
+      {error && <p className="text-red-500 text-sm mb-4">{error}</p>}
+      <Form
+        defaultValues={defaultValues}
+        onSubmit={handleSubmit}
+        submitLabel="Save Changes"
+        isSubmitting={isSubmitting}
+      />
+    </>
   );
 };
 
