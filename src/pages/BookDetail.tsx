@@ -1,24 +1,24 @@
 import { useParams, Link } from "react-router-dom";
 import StarIcon from "@mui/icons-material/Star";
 import { resolveCoverUrl } from "../utils/bookCover";
-import { useBooksContext } from "../context/useBooksContext";
 import BookActions from "../components/BookActions";
+import { useBook } from "../hooks/useBook";
 
 const BookDetail = () => {
-  const { books, loading, error } = useBooksContext();
   const { id } = useParams<{ id: string }>();
-  const book = books.find((b) => b.id == id);
-  console.log('-----id', id)
-  console.log(book)
+  const { book, loading, error } = useBook(id);
 
   if (loading) return <h2>Loading</h2>;
   if (error) return <h2>{error}</h2>;
-  if (!book) return (
-    <div className="py-10 text-center text-tertiary">
-      Book not found.{" "}
-      <Link to="/" className="text-blue hover:underline">Go back</Link>
-    </div>
-  );
+  if (!book)
+    return (
+      <div className="py-10 text-center text-tertiary">
+        Book not found.
+        <Link to="/" className="text-blue hover:underline">
+          Go back
+        </Link>
+      </div>
+    );
 
   return (
     <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 lg:gap-8 py-4 sm:py-6 flex-1 min-w-0">
@@ -33,7 +33,9 @@ const BookDetail = () => {
         <h1 className="text-xl sm:text-2xl font-bold text-primary wrap-break-words">
           {book.title}
         </h1>
-        <p className="text-tertiary mt-1 text-sm sm:text-base">By {book.author}</p>
+        <p className="text-tertiary mt-1 text-sm sm:text-base">
+          By {book.author}
+        </p>
         <div className="flex items-center gap-2 mt-2 flex-wrap">
           <StarIcon sx={{ fontSize: 20 }} />
           <span className="font-medium">{book.rating}</span>

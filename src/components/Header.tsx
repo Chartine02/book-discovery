@@ -3,6 +3,7 @@ import { IconButton, InputBase } from "@mui/material";
 import SearchIcon from "@mui/icons-material/Search";
 import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
 import Button from "./ui/Button";
+import { Routes } from "../routes/router";
 
 const Header = () => {
   return (
@@ -14,9 +15,7 @@ const Header = () => {
         BookDiscovery
       </Link>
       <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-        <form
-          className="order-last sm:order-0 w-full sm:w-auto sm:min-w-[140px] sm:max-w-[220px] border border-tertiary rounded-lg flex items-center"
-        >
+        <form className="order-last sm:order-0 w-full sm:w-auto sm:min-w-[140px] sm:max-w-[220px] border border-tertiary rounded-lg flex items-center">
           <InputBase
             sx={{ ml: 1, flex: 1, minWidth: 0 }}
             placeholder="Search books"
@@ -24,19 +23,21 @@ const Header = () => {
               "aria-label": "Search books by title, author, or description",
             }}
           />
-            <IconButton
-              type="submit"
-              sx={{ p: "8px" }}
-              aria-label="Search"
-              size="small"
-            >
-              <SearchIcon sx={{ fontSize: 20 }} />
-            </IconButton>
+          <IconButton
+            type="submit"
+            sx={{ p: "8px" }}
+            aria-label="Search"
+            size="small"
+          >
+            <SearchIcon sx={{ fontSize: 20 }} />
+          </IconButton>
         </form>
         <span className="flex items-center border border-tertiary justify-center rounded-lg p-2 shrink-0">
           <FavoriteBorderIcon sx={{ color: "black", fontSize: 22 }} />
         </span>
-        <Button text="Add a book"/> 
+        <Link to={Routes.CREATE_BOOK}>
+            <Button text="Add a book"/>
+         </Link>
       </div>
     </header>
   );

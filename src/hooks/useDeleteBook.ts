@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { deleteBook } from "../api/booksApi";
+import { useBooksContext } from "../context/useBooksContext";
 
 export const useDeleteBook = () => {
   const navigate = useNavigate();
+  const { refetch } = useBooksContext();
   const [isDeleting, setIsDeleting] = useState(false);
 
   const handleDelete = async (id: string) => {
@@ -13,6 +15,7 @@ export const useDeleteBook = () => {
       await deleteBook(id);
       navigate("/");
     } finally {
+      refetch();
       setIsDeleting(false);
     }
   };
