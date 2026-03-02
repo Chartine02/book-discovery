@@ -1,13 +1,12 @@
 import { RouterProvider } from "react-router-dom";
 import router from "./routes/router";
+import { AuthProvider } from "./context/AuthContext";
 import "./App.css";
 
-const Home = () => {
-  return (
-    <div>
-      <RouterProvider router={router} />
-    </div>
-  );
-};
+const App = () => (
+  <AuthProvider>
+    <RouterProvider router={router} />
+  </AuthProvider>
+);
 
-export default Home;
+export default App;
