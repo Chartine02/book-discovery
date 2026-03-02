@@ -1,14 +1,19 @@
 import { Link } from "react-router-dom";
 import { Routes } from "../routes/router";
 import { useDeleteBook } from "../hooks/useDeleteBook";
+import { useAuth } from "../context/useAuth";
 import Button from "./ui/Button";
 
 interface BookActionsProps {
   bookId: string;
+  ownerUsername: string;
 }
 
-const BookActions = ({ bookId }: BookActionsProps) => {
+const BookActions = ({ bookId, ownerUsername }: BookActionsProps) => {
   const { handleDelete, isDeleting } = useDeleteBook();
+  const { username } = useAuth();
+
+  if (!username || username !== ownerUsername) return null;
 
   return (
     <div className="flex gap-3 mt-6">

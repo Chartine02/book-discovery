@@ -52,7 +52,7 @@ const BookDetail = () => {
         <Link to="/" className="text-blue hover:underline mt-6 inline-block">
           ← Back to books
         </Link>
-        <BookActions bookId={id!} />
+        <BookActions bookId={id!} ownerUsername={book.ownerUsername} />
       </div>
     </div>
   );

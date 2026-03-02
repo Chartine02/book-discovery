@@ -10,6 +10,7 @@ export interface Book {
   description: string;
   readCount: number;
   createdAt: string;
+  ownerUsername: string;
 }
 
 export interface BookFormValues {
